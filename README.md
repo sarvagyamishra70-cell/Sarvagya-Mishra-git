@@ -1,11 +1,32 @@
-<div align="center">
+# Sarvagya Mishra — Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal portfolio exploring art, creativity, and technology — built with React, Vite, Tailwind CSS, and Motion.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Production Build
 
-</div>
+```bash
+npm run build
+```
+
+The production static site is generated in `dist/`.
+
+## Deploy on Cloudflare (via GitHub)
+
+### Option 1: Cloudflare Pages
+1. Push this repository to GitHub.
+2. In Cloudflare Dashboard, go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+3. Select this repository and use these settings:
+   - **Framework preset**: `Vite`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+4. Click **Save and Deploy**.
+
+### Option 2: Cloudflare Workers (Static Assets)
+This repo includes `wrangler.jsonc` configured to serve `./dist` as a single-page application. Connect the GitHub repository in **Workers & Pages** → **Create** → **Import a repository**, use `npm run build` as the build command, and deploy.
