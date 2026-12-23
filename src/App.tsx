@@ -4,9 +4,10 @@
  */
 
 import { type CSSProperties, type MouseEvent, useEffect, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Globe } from 'lucide-react';
+import { ArrowUpRight, Columns3, ExternalLink, Globe } from 'lucide-react';
 import { CardCoverFlow } from './components/cards/CardCoverFlow';
 import { FocusBlur } from './components/FocusBlur';
+import { ArtHallway3D } from './components/hallway/ArtHallway3D';
 import { Lightbox } from './components/Lightbox';
 import { PhoneShowcase } from './components/PhoneShowcase';
 import { RubiksCube } from './components/RubiksCube';
@@ -35,6 +36,7 @@ const FILTERS: { id: ArtCategory; label: string }[] = [
 export default function App() {
   const [filter, setFilter] = useState<ArtCategory>('all');
   const [artView, setArtView] = useState<'sketchbook' | 'coverflow' | 'grid'>('sketchbook');
+  const [hallwayOpen, setHallwayOpen] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string | null; caption: string }>({
     src: null,
     caption: '',
@@ -176,27 +178,38 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <div className="view-toggle" role="group" aria-label="Gallery view">
+            <div className="art-toolbar-right">
+              <div className="view-toggle" role="group" aria-label="Gallery view">
+                <button
+                  type="button"
+                  className={artView === 'sketchbook' ? 'act' : undefined}
+                  onClick={() => setArtView('sketchbook')}
+                >
+                  SketchBook
+                </button>
+                <button
+                  type="button"
+                  className={artView === 'coverflow' ? 'act' : undefined}
+                  onClick={() => setArtView('coverflow')}
+                >
+                  Cover Flow
+                </button>
+                <button
+                  type="button"
+                  className={artView === 'grid' ? 'act' : undefined}
+                  onClick={() => setArtView('grid')}
+                >
+                  Grid
+                </button>
+              </div>
               <button
                 type="button"
-                className={artView === 'sketchbook' ? 'act' : undefined}
-                onClick={() => setArtView('sketchbook')}
+                className="hallway-launch-btn"
+                onClick={() => setHallwayOpen(true)}
+                aria-label="Enter 3D Sketch Hallway"
               >
-                SketchBook
-              </button>
-              <button
-                type="button"
-                className={artView === 'coverflow' ? 'act' : undefined}
-                onClick={() => setArtView('coverflow')}
-              >
-                Cover Flow
-              </button>
-              <button
-                type="button"
-                className={artView === 'grid' ? 'act' : undefined}
-                onClick={() => setArtView('grid')}
-              >
-                Grid
+                <Columns3 size={15} aria-hidden="true" />
+                <span>3D Hallway</span>
               </button>
             </div>
           </div>
@@ -204,6 +217,7 @@ export default function App() {
             <SketchBook
               items={visibleArtworks}
               onSelect={(item) => setLightbox({ src: item.src, caption: item.title })}
+              onOpenHallway={() => setHallwayOpen(true)}
             />
           ) : artView === 'coverflow' ? (
             <CardCoverFlow
@@ -363,6 +377,15 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {hallwayOpen && (
+        <ArtHallway3D
+          items={ARTWORKS}
+          suspended={Boolean(lightbox.src)}
+          onClose={() => setHallwayOpen(false)}
+          onSelectArtwork={(item) => setLightbox({ src: item.src, caption: item.title })}
+        />
+      )}
 
       <Lightbox
         src={lightbox.src}

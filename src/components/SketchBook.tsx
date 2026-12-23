@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ChevronLeft, ChevronRight, Maximize2, RotateCcw } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Columns3, Maximize2, RotateCcw } from 'lucide-react';
 import type { ArtworkItem } from '@/src/data/portfolio';
 
 export interface SketchBookProps {
   items: ArtworkItem[];
   onSelect?: (item: ArtworkItem) => void;
+  onOpenHallway?: () => void;
 }
 
 type PageContent =
@@ -192,7 +193,7 @@ function PaperFace({
   );
 }
 
-export function SketchBook({ items, onSelect }: SketchBookProps) {
+export function SketchBook({ items, onSelect, onOpenHallway }: SketchBookProps) {
   const [flipped, setFlipped] = useState(0);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [turningId, setTurningId] = useState<string | null>(null);
@@ -433,6 +434,18 @@ export function SketchBook({ items, onSelect }: SketchBookProps) {
               <ChevronRight size={16} />
             </button>
           )}
+
+          {onOpenHallway && (
+            <button
+              type="button"
+              className="sb-btn sb-btn-hallway"
+              onClick={onOpenHallway}
+              aria-label="Enter 3D Sketch Hallway"
+            >
+              <Columns3 size={14} aria-hidden="true" />
+              <span>3D Hallway</span>
+            </button>
+          )}
         </div>
       </div>
     );
@@ -548,6 +561,18 @@ export function SketchBook({ items, onSelect }: SketchBookProps) {
           >
             <span>Open Book</span>
             <ChevronRight size={16} />
+          </button>
+        )}
+
+        {onOpenHallway && (
+          <button
+            type="button"
+            className="sb-btn sb-btn-hallway"
+            onClick={onOpenHallway}
+            aria-label="Enter 3D Sketch Hallway"
+          >
+            <Columns3 size={15} aria-hidden="true" />
+            <span>3D Hallway</span>
           </button>
         )}
       </div>

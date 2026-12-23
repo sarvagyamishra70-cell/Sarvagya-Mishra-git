@@ -1011,7 +1011,7 @@ footer.portfolio-footer {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 70;
   background: rgba(5, 5, 8, 0.92);
   display: none;
   flex-direction: column;
@@ -1155,6 +1155,36 @@ footer.portfolio-footer {
 
 .art-toolbar .filters {
   margin-bottom: 0;
+}
+
+.art-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hallway-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid #c9a24a;
+  background: #17233f;
+  color: #f6eedc;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hallway-launch-btn:hover {
+  background: #203158;
+  border-color: #f6eedc;
+  transform: translateY(-2px);
 }
 
 .view-toggle {
@@ -1771,6 +1801,19 @@ footer.portfolio-footer {
   background: transparent;
 }
 
+.sb-btn-hallway {
+  border-color: #c9a24a;
+  background: #17233f;
+  color: #f6eedc;
+  font-weight: 500;
+}
+
+.sb-btn-hallway:hover:not(:disabled) {
+  background: #203158;
+  border-color: #f6eedc;
+  color: #f6eedc;
+}
+
 .sb-status {
   display: inline-flex;
   align-items: center;
@@ -1877,3 +1920,649 @@ footer.portfolio-footer {
     transition: none !important;
   }
 }
+
+/* ============================================================
+   3D Sketch Hallway — Wyrmhall Curved Ring Gallery Overlay
+   ============================================================ */
+.wyrm-root {
+  --wall: #1b2a4a;
+  --ink: #f6eedc;
+  --ink-60: rgba(246, 238, 220, 0.6);
+  --ink-35: rgba(246, 238, 220, 0.35);
+  --ink-15: rgba(246, 238, 220, 0.15);
+  --page: #15203a;
+  --mat: #c9a24a;
+  --pill: #f6eedc;
+  --pill-ink: #14213d;
+  --toggle: #f6eedc;
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --w: calc(100vw / 1440);
+
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wyrm-root button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Top Nav */
+.wyrm-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 52;
+  height: calc(58 * var(--u));
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(27 * var(--u));
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.wyrm-nav.solid {
+  background: var(--page);
+  border-bottom-color: var(--ink-15);
+}
+
+.wyrm-nav > * {
+  opacity: 0;
+}
+
+.wyrm-root.is-entered .wyrm-nav > * {
+  animation: wyrmFadeIn 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.wyrm-root.is-entered .wyrm-nav > :nth-child(1) {
+  animation-delay: 550ms;
+}
+
+.wyrm-root.is-entered .wyrm-nav > :nth-child(2) {
+  animation-delay: 610ms;
+}
+
+.wyrm-root.is-entered .wyrm-nav > :nth-child(3) {
+  animation-delay: 670ms;
+}
+
+.wyrm-logo {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: max(17px, calc(21 * var(--u)));
+  letter-spacing: -0.01em;
+  margin-right: calc(36 * var(--u));
+  min-height: 24px;
+  white-space: nowrap;
+}
+
+.wyrm-nav-links {
+  display: flex;
+  align-items: center;
+  gap: calc(22 * var(--u));
+}
+
+.wyrm-nav-links button {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: max(12px, calc(13.5 * var(--u)));
+  min-height: 24px;
+  opacity: 0.85;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.wyrm-nav-links button:hover,
+.wyrm-nav-links button.act {
+  opacity: 1;
+}
+
+.wyrm-nav-links button.act {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
+}
+
+.wyrm-nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.wyrm-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  min-height: max(28px, calc(27 * var(--u)));
+  padding: 0 max(12px, calc(12 * var(--u)));
+  border: 1px solid var(--ink-35) !important;
+  border-radius: 99px;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: max(11px, calc(10.5 * var(--u))) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.wyrm-exit:hover {
+  background: var(--ink);
+  color: var(--pill-ink);
+  border-color: var(--ink) !important;
+}
+
+/* WebGL Corridor Stage */
+.wyrm-gallery {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  background: var(--wall);
+}
+
+.wyrm-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wyrm-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--wall);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 900ms ease-out;
+}
+
+.wyrm-veil.gone {
+  opacity: 0;
+}
+
+/* HUD Layer (zero backdrop-filter over active WebGL canvas) */
+.wyrm-gui {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.wyrm-gui.hidden-gui {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.wyrm-gui > * {
+  pointer-events: auto;
+}
+
+.wyrm-arrows {
+  position: absolute;
+  left: calc(27 * var(--u));
+  top: calc(262 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.wyrm-circle-btn {
+  width: max(38px, calc(50 * var(--u)));
+  height: max(38px, calc(50 * var(--u)));
+  border-radius: 99px;
+  border: 1.5px solid var(--ink) !important;
+  background: rgba(23, 35, 63, 0.32);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.wyrm-circle-btn:hover {
+  background: var(--ink);
+  color: var(--wall);
+}
+
+.wyrm-hint {
+  position: absolute;
+  right: calc(27 * var(--u));
+  bottom: calc(229 * var(--u));
+  text-align: right;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: max(11px, calc(10 * var(--u)));
+  letter-spacing: 0.12em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.wyrm-toggle {
+  position: absolute;
+  right: calc(29 * var(--u));
+  bottom: calc(174 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  padding: calc(2 * var(--u));
+  border: 1px solid var(--ink-35);
+  border-radius: 99px;
+  background: rgba(23, 35, 63, 0.65);
+}
+
+.wyrm-toggle button {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: max(11px, calc(9.5 * var(--u)));
+  letter-spacing: 0.12em;
+  min-height: max(24px, calc(22 * var(--u)));
+  padding: 0 calc(14 * var(--u));
+  border-radius: 99px;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wyrm-toggle button.act {
+  background: var(--toggle);
+  color: var(--pill-ink);
+}
+
+/* Bottom-left Giant Condensed Headline Block */
+.wyrm-caption {
+  position: absolute;
+  left: calc(25 * var(--u));
+  bottom: calc(30 * var(--u));
+  pointer-events: none;
+}
+
+.wyrm-caption button {
+  pointer-events: auto;
+}
+
+.wyrm-kicker {
+  display: block;
+  width: max-content;
+  margin: 0 0 calc(10 * var(--u)) calc(3 * var(--u));
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: max(11px, calc(11.5 * var(--u)));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wyrm-headline-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.wyrm-headline {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: calc(170 * var(--u));
+  line-height: 0.82 !important;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  margin: 0;
+  transform-origin: bottom left;
+  transform: scaleX(0.855);
+}
+
+.wyrm-enter-link {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin-bottom: calc(9 * var(--u));
+  padding-bottom: calc(2 * var(--u));
+  min-height: 24px;
+  display: inline-flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--ink) !important;
+  font-family: 'DM Mono', ui-monospace, monospace !important;
+  font-size: max(11px, calc(11 * var(--u))) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.wyrm-enter-link:hover {
+  opacity: 0.78;
+}
+
+/* Masked Staggered Rise Entrance */
+.wyrm-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.wyrm-rise {
+  display: inline-block;
+  transform: translateY(105%);
+}
+
+.wyrm-root.is-entered .wyrm-rise {
+  animation: wyrmRise 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(250ms + var(--d, 0) * 60ms);
+}
+
+.wyrm-root.is-entered .wyrm-headline.wyrm-rise {
+  animation: wyrmRiseHeadline 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(250ms + var(--d, 0) * 60ms);
+}
+
+@keyframes wyrmRise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes wyrmRiseHeadline {
+  from {
+    transform: scaleX(0.855) translateY(105%);
+  }
+  to {
+    transform: scaleX(0.855) translateY(0%);
+  }
+}
+
+@keyframes wyrmFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Floating Cursor Pill over Focused Sketch */
+.wyrm-pill {
+  position: fixed;
+  z-index: 50;
+  transform: translate(-50%, -50%);
+  background: var(--pill);
+  color: var(--pill-ink);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: max(11px, calc(10 * var(--u)));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: max(6px, calc(7 * var(--u))) max(12px, calc(13 * var(--u)));
+  border-radius: 99px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 26px rgba(8, 14, 28, 0.45);
+  transition: opacity 0.12s ease;
+}
+
+.wyrm-pill.on {
+  opacity: 1;
+}
+
+/* Midnight-Navy List View */
+.wyrm-list {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: var(--page);
+  overflow-y: auto;
+  padding: calc(110 * var(--w)) calc(48 * var(--w)) calc(80 * var(--w));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.wyrm-list.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.wyrm-list h2 {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: max(26px, calc(38 * var(--w)));
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 max(24px, calc(36 * var(--w)));
+}
+
+.wyrm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(150px, calc(210 * var(--w))), 1fr));
+  gap: max(28px, calc(46 * var(--w))) max(18px, calc(36 * var(--w)));
+}
+
+.wyrm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+}
+
+.wyrm-card-mat {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: max(6px, calc(7 * var(--w)));
+  background: var(--mat);
+  margin-bottom: 8px;
+  box-shadow: 0 12px 28px rgba(8, 12, 24, 0.42);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wyrm-card:hover .wyrm-card-mat,
+.wyrm-card:focus-visible .wyrm-card-mat {
+  transform: translateY(calc(-4 * var(--w)));
+}
+
+.wyrm-card-mat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wyrm-card-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+  font-size: max(14px, calc(15 * var(--w)));
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.wyrm-card-artist {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: max(12.5px, calc(13.5 * var(--w)));
+  color: var(--ink-60);
+  line-height: 1.25;
+}
+
+.wyrm-card-meta {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: max(11px, calc(11 * var(--w)));
+  letter-spacing: 0.08em;
+  color: var(--ink-60);
+  text-transform: uppercase;
+}
+
+/* Desktop-width portrait screens */
+@media (min-width: 820px) and (max-aspect-ratio: 1 / 1) {
+  .wyrm-headline {
+    font-size: calc(150 * var(--u));
+  }
+}
+
+/* Small-screen layout (matches JS SMALL_QUERY exactly) */
+@media (max-width: 819px),
+  (orientation: portrait) and (max-width: 1100px),
+  (orientation: landscape) and (max-height: 500px) {
+  .wyrm-root {
+    --u: 1px;
+    --w: 1px;
+  }
+
+  .wyrm-nav {
+    height: 52px;
+    padding: 0 16px;
+  }
+
+  .wyrm-logo {
+    font-size: 19px;
+    margin-right: 0;
+  }
+
+  .wyrm-nav-links {
+    display: none;
+  }
+
+  .wyrm-hint {
+    top: 62px;
+    left: 16px;
+    right: 16px;
+    bottom: auto;
+    text-align: left;
+    align-items: flex-start;
+    font-size: 11px;
+  }
+
+  .wyrm-caption {
+    left: 14px;
+    right: 14px;
+    bottom: 100px;
+  }
+
+  .wyrm-kicker {
+    font-size: 11px;
+    margin: 0 0 8px 0;
+  }
+
+  .wyrm-headline-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wyrm-headline {
+    font-size: min(23.5vw, 19vh);
+    line-height: 0.84 !important;
+    white-space: normal;
+    transform: scaleX(0.9);
+  }
+
+  .wyrm-root.is-entered .wyrm-headline.wyrm-rise {
+    animation-name: wyrmRiseHeadlineSmall;
+  }
+
+  .wyrm-enter-link {
+    position: static;
+    margin-bottom: 0;
+    font-size: 11px !important;
+  }
+
+  .wyrm-arrows {
+    top: auto;
+    left: 16px;
+    bottom: 24px;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .wyrm-circle-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wyrm-toggle {
+    right: 16px;
+    bottom: 30px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .wyrm-toggle button {
+    min-height: 26px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .wyrm-list {
+    padding: 76px 16px 56px;
+  }
+
+  .wyrm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+}
+
+@keyframes wyrmRiseHeadlineSmall {
+  from {
+    transform: scaleX(0.9) translateY(105%);
+  }
+  to {
+    transform: scaleX(0.9) translateY(0%);
+  }
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+  .wyrm-hint {
+    display: none;
+  }
+
+  .wyrm-caption {
+    bottom: 18px;
+  }
+
+  .wyrm-headline {
+    font-size: min(13vw, 26vh);
+    white-space: nowrap;
+  }
+
+  .wyrm-arrows {
+    left: auto;
+    right: 16px;
+    bottom: 18px;
+  }
+
+  .wyrm-toggle {
+    top: 60px;
+    bottom: auto;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wyrm-root .wyrm-rise,
+  .wyrm-root .wyrm-nav > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .wyrm-root .wyrm-headline.wyrm-rise {
+    transform: scaleX(0.855) !important;
+  }
+}
+
