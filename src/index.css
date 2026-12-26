@@ -2566,3 +2566,139 @@ footer.portfolio-footer {
   }
 }
 
+/* Go Online Studio Section */
+.studio-heading {
+  margin-bottom: 14px;
+}
+
+.studio-intro {
+  color: var(--mute);
+  max-width: 600px;
+  margin-bottom: 34px;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.studio-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  will-change: transform;
+}
+
+:root[data-pal="rubik"] .studio-card:nth-child(1) {
+  border-top: 4px solid #e63946;
+}
+
+:root[data-pal="rubik"] .studio-card:nth-child(2) {
+  border-top: 4px solid #ffd60a;
+}
+
+:root[data-pal="rubik"] .studio-card:nth-child(3) {
+  border-top: 4px solid #2563eb;
+}
+
+.studio-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 0%),
+    color-mix(in srgb, var(--acc) 18%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.studio-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--acc);
+}
+
+.studio-card:hover::before {
+  opacity: 1;
+}
+
+.studio-card > * {
+  position: relative;
+}
+
+.studio-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--acc);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.studio-card h3 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.studio-card p {
+  color: var(--mute);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.studio-cta {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.studio-btn svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.studio-note {
+  font-size: 0.88rem;
+  color: var(--mute);
+}
+
+@media (max-width: 760px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .studio-card {
+    padding: 24px 22px;
+  }
+
+  .studio-cta {
+    margin-top: 28px;
+  }
+}

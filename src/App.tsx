@@ -4,7 +4,16 @@
  */
 
 import { type CSSProperties, type MouseEvent, useEffect, useState } from 'react';
-import { ArrowUpRight, Columns3, ExternalLink, Globe } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Building2,
+  Columns3,
+  ExternalLink,
+  Globe,
+  ShoppingBag,
+} from 'lucide-react';
 import { CardCoverFlow } from './components/cards/CardCoverFlow';
 import { FocusBlur } from './components/FocusBlur';
 import { ArtHallway3D } from './components/hallway/ArtHallway3D';
@@ -31,6 +40,27 @@ const FILTERS: { id: ArtCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'sketch', label: 'Sketches' },
   { id: 'pyro', label: 'Pyrography' },
+];
+
+const STUDIO_OFFERINGS = [
+  {
+    id: 'online-shop',
+    title: 'Online Shop',
+    description: 'Show and sell your products online.',
+    Icon: ShoppingBag,
+  },
+  {
+    id: 'business-website',
+    title: 'Business Website',
+    description: 'Help customers find and contact you.',
+    Icon: Building2,
+  },
+  {
+    id: 'portfolio',
+    title: 'Portfolio',
+    description: 'Showcase your work professionally.',
+    Icon: Briefcase,
+  },
 ];
 
 export default function App() {
@@ -337,6 +367,34 @@ export default function App() {
                 <span>↗</span>
               </div>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="portfolio-section" id="studio">
+        <div className="reveal">
+          <span className="tag">Go Online Studio</span>
+          <h2 className="studio-heading">Take your business online</h2>
+          <p className="studio-intro">
+            I build online shops, business websites and portfolios for clients.
+          </p>
+          <div className="studio-grid">
+            {STUDIO_OFFERINGS.map(({ id, title, description, Icon }) => (
+              <div key={id} className="studio-card" onMouseMove={handleCardMouseMove}>
+                <div className="studio-icon" aria-hidden="true">
+                  <Icon size={20} strokeWidth={1.7} />
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="studio-cta">
+            <a className="btn fill studio-btn" href="/get-website.html">
+              <span>Create your website</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <p className="studio-note">Try a free demo or send full project details.</p>
           </div>
         </div>
       </section>
